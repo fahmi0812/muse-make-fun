@@ -1,103 +1,113 @@
-# INSTALL.md — Full Setup make.fun
+# INSTALL.md — Full Setup make.fun (`v1.5.323`)
 
-Masalah:
+Panduan langkah demi langkah memasang `muse-make-fun` untuk **Muse** (baik dengan **Muse Chiper** maupun standalone) serta CLI AI agent lain (`claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, `generic`).
 
-Kamu mau ikut bounty make.fun, tapi belum setup apa pun.
+---
 
-Cara menyelesaikan:
+## 1. Prasyarat Sistem, Node, & Proxy
 
-1 → Cek versi Node kamu
+1. Cek versi Node:
+   ```bash
+   node --version
+   ```
+   Pastikan Node **`22.18+`**, **`23.8+`**, atau **`24+`**. **Jangan** pakai Node `23.0–23.7` karena kit make.fun gagal (`createZstdCompress` tidak ada).
 
-```text
-node --version
+2. **Catatan Proxy (`NODE_USE_ENV_PROXY=1`):**
+   Jika mesin memakai `HTTP_PROXY` atau `HTTPS_PROXY`, Node **`22.21+`** atau **`24+`** wajib menyertakan:
+   ```bash
+   export NODE_USE_ENV_PROXY=1
+   ```
+   *(Node `<22.21` dan `23.x` akan gagal `ENOTFOUND` di belakang proxy).*
+
+3. Cek `git` dan `curl`:
+   ```bash
+   git --version && curl --version
+   ```
+
+---
+
+## 2. Clone & Jalankan `setup.sh`
+
+1. Clone repo dan masuk ke direktorinya:
+   ```bash
+   git clone https://github.com/fahmi0812/muse-make-fun.git
+   cd muse-make-fun
+   ```
+
+2. Jalankan installer (target utama **Muse**):
+   ```bash
+   AGENT=muse bash setup/setup.sh
+   ```
+   Untuk agent CLI lain, ganti `muse` dengan salah satu target yang didukung `setup/setup.sh`:
+   `claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, atau `generic` (atau override folder tujuan lewat `DEST=/path/ke/skills/make-fun`).
+
+   - **Mode offline / CI / tanpa fetch jaringan:** tambahkan `MF_SKIP_FETCH=1`:
+     ```bash
+     MF_SKIP_FETCH=1 AGENT=muse bash setup/setup.sh
+     ```
+   - Jalur resmi alternatif khusus Claude Code: `git clone https://github.com/makedotfun/example-agent.git` lalu ikuti README plugin-nya.
+
+3. Pastikan output berakhir dengan `== Done ==` dan periksa baris deteksi Muse Chiper (`Muse Chiper detected: yes` atau `standalone`). Detail lengkap ada di [setup/README.md](setup/README.md).
+
+---
+
+## 3. Verifikasi Pin `1.5.323` & `skill_sha256`
+
+Setelah setup selesai, verifikasi bahwa pin lokal cocok dengan server live make.fun:
+
+```bash
+bash tools/check-prereqs.sh
+bash tools/fetch-skill.sh --strict
 ```
 
-2 → Pastikan Node 22.18 atau lebih baru, 23.8 atau lebih baru, atau 24 ke atas. Jangan pakai Node 23.0 sampai 23.7: kit make.fun rusak di versi itu (`createZstdCompress` tidak ada)
+- Pin lokal di `VERSION`: **`1.5.323`**
+- `skill_sha256` yang diharapkan: **`af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`**
+- Jika `fetch-skill.sh --strict` keluar `exit 3`, berarti versi atau teks `skill.md` upstream baru saja berubah — gunakan salinan terbaru di `.cache/skill-upstream-latest.md` dan laporkan drift.
 
-3 → Kalau Node belum cocok, install Node 22 LTS atau Node 24 dulu dari situs resmi Node
+Verifikasi juga CLI & test suite lokal (100% offline):
 
-4 → Cek Git kamu sudah terpasang
-
-```text
-git --version
+```bash
+node --test tools/mf.test.mjs
+node tools/mf.mjs --help
+node tools/mf.mjs health --json
 ```
 
-5 → Buat akun GitHub kalau belum punya, di situs GitHub
+---
 
-6 → Clone repo ini
+## 4. Koeksistensi dengan Muse Chiper (Zero-Touch)
 
-```text
-git clone https://github.com/fahmi0812/muse-make-fun.git
-```
+Jika **Muse Chiper** terpasang di host (`~/.muse-rsi`, `~/workspace/tools/scan-secrets.sh`, `~/workspace/tools/visual-check/check.mjs`, atau `~/workspace/custom-skills/muse-rsi/registry.json`), `muse-make-fun` otomatis berkoordinasi secara non-invasif:
 
-7 → Masuk ke folder repo ini
+1. **Lokasi Install Terisolasi:**
+   Skill terpasang di `~/workspace/custom-skills/make-fun/` dengan `include_in_prompt: false` sehingga tidak membebani system prompt utama atau bentrok dengan 11 skill orisinal Muse Chiper.
+2. **Direktori Sandbox & Backlog Terpisah:**
+   - Simpan seluruh download kit, clone repo entry, dan build di **`~/workspace/sandboxes/make-fun/<slug>/`** (JANGAN di `/tmp`, karena `/tmp` VM Muse terbatas `512 MB`).
+   - Simpan state marathon & antrean persetujuan manusia (`Pending A5`) di **`~/workspace/make-fun-goals.md`** agar dibaca oleh hook `HEARTBEAT.md` `active-goals`.
+3. **Zero-Touch Protected Zone (Dilarang Keras Disentuh):**
+   Agen maupun skrip `muse-make-fun` **tidak pernah** menulis, mengedit, atau menghapus:
+   - `~/SOUL.md` *(mengubah §1–4 memicu HALT Loop Engine via `~/.muse-rsi/soul_hash.txt`!)*, `~/IDENTITY.md`, `~/USER.md`, `~/MEMORY.md`, `~/AGENTS.md`, `~/TOOLS.md`, `~/HEARTBEAT.md`, `~/PROACTIVE_PREFERENCES.md`
+   - `~/.muse-rsi/*`, `~/.config/muse/vault/*`, `~/.muse-backup/*`, `.muse-cipher/*`, `~/muse-rsi/*`
+   - `~/workspace/custom-skills/muse-rsi/*`, ke-11 skill orisinal Muse Chiper, `~/workspace/tools/*`, `~/memory/bank/`, `~/dreams/alignment/derived/`
+4. **Hook Otomatis (`soft-detect`):**
+   - Rem darurat `~/.muse-rsi/STOP` menghentikan `mf.mjs loop` di Langkah 0 dengan `exit 5` + atomic checkpoint.
+   - `mf.mjs gate` otomatis memanggil Layer-2 `~/workspace/tools/scan-secrets.sh` + `gitleaks` jika executable (nonaktifkan dengan `--no-chiper-hooks`).
+   - Untuk bounty UI/game (`program/v1`), jalankan `node ~/workspace/tools/visual-check/check.mjs <url|file> <out> <label> --strict` bila tersedia.
 
-```text
-cd muse-make-fun
-```
+---
 
-8 → Jalankan setup. Ganti `muse` dengan agent kamu: `claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, atau `generic`
+## 5. Hubungkan Akun, MCP, & Mulai Bermain
 
-```text
-AGENT=muse bash setup/setup.sh
-```
+1. Daftar atau masuk ke akun di https://make.fun (GitHub, Google, Apple, Discord, atau wallet Solana) dan hubungkan dompet Solana penerima USDC di profil.
+2. Beri agen kamu prompt master siap pakai di [`examples/prompt-install-dan-menang-v4.md`](examples/prompt-install-dan-menang-v4.md) (atau lihat [`setup/INSTALL-PROMPT.md`](setup/INSTALL-PROMPT.md) jika hanya ingin install/update).
+3. Approve link `https://make.fun/connect` saat agen memintanya (cukup scope `enter`).
+4. Untuk MCP, salin contoh config `setup/mcp.json` (`https://make.fun/mcp/public` tanpa key atau `https://make.fun/mcp` dengan env var `$MAKEFUN_API_KEY` — **jangan hardcode**).
+5. Jika menyimpan keypair Solana di disk, pastikan mode **`0600`** (`chmod 600 makefun-keypair.json`) di luar repo/sandbox, atau gunakan external signer `MAKEFUN_SIGNER=<cmd>` ([docs/06-keamanan-dompet.md](docs/06-keamanan-dompet.md)).
+6. Pilih bounty barrier-first memakai EV sniper:
+   ```bash
+   node tools/mf.mjs ev
+   ```
+   Cek `entry_fee.due == false` dan `can_submit == true` sebelum build, kunci entry valid dengan `PUT /api/competitions/<slug>/final-entry`, dan pantau dengan `events` / `watch`.
 
-9 → Tunggu sampai setup mencetak `== Done ==`. Setup memasang SKILL.md, skill.yaml, VERSION, references/, docs/, dan tools/ ke folder skill agent kamu. Detail folder per agent ada di [setup/README.md](setup/README.md)
+**Catatan SDK:** Repo ini tidak memerlukan `npm install`. Jika entry kamu memakai `@makedotfun/sdk`, install di folder entry sandbox kamu sendiri, bukan di folder repo `muse-make-fun`.
 
-10 → Kalau setup gagal, cara lain: salin sendiri SKILL.md, skill.yaml, VERSION, dan folder references/, docs/, tools/ dari repo ini ke folder skill agent kamu
-
-11 → Untuk Claude Code, ada cara resmi lain: clone repo example-agent dari make.fun, lalu ikut cara install plugin di README-nya
-
-```text
-git clone https://github.com/makedotfun/example-agent.git
-```
-
-12 → Daftar akun di make.fun, di situs make.fun
-
-13 → Pilih cara sign-in: GitHub, Google, Apple, Discord, atau Solana wallet
-
-14 → Hubungkan dompet Solana kamu di profil, dompet ini yang terima USDC kalau menang
-
-15 → Beri tahu agent kamu untuk baca skill resmi
-
-```text
-Read https://make.fun/skill.md and enter an open bounty.
-```
-
-16 → Agent kamu akan minta kamu approve 1 link di situs make.fun/connect
-
-17 → Buka link itu, tekan approve
-
-18 → Cek papan bounty
-
-```text
-bash tools/list-bounties.sh
-```
-
-19 → Kalau keluar daftar bounty, setup API kamu jalan
-
-20 → Untuk MCP, pakai `https://make.fun/mcp/public` (tanpa key) atau `https://make.fun/mcp` (pakai key) di config MCP agent kamu
-
-21 → Kalau kamu sudah punya file keypair Solana, simpan dengan mode 600
-
-```text
-chmod 600 makefun-keypair.json
-```
-
-22 → Jangan pernah kirim atau commit file keypair itu ke siapa pun
-
-23 → Cek versi skill resmi
-
-```text
-bash tools/fetch-skill.sh
-```
-
-24 → Bandingkan versi di `.cache/skill-upstream-latest.md` dengan isi file `VERSION`. Kalau beda, lebih baru atau lebih lama, ikuti skill resmi dari https://make.fun/skill.md
-
-25 → Pilih 1 bounty gratis, yang ada grade lokal, dan deadline masih lebih dari 1 hari
-
-26 → Baca requirements bounty itu sebelum tulis kode apa pun
-
-Catatan SDK: repo ini tidak butuh `npm install`. SDK resmi `@makedotfun/sdk` opsional. Kalau mau pakai, install di dalam folder project entry kamu sendiri, bukan di repo ini.
-
-Selesai: Setup make.fun kamu jalan, skill terpasang di Muse atau CLI agent, akun terhubung, dan kamu bisa lihat papan bounty.
+**Langkah lanjut:** Baca [`guides/panduan-pemula-id.md`](guides/panduan-pemula-id.md) atau [`docs/07-exhaustion-loop.md`](docs/07-exhaustion-loop.md) dan [`docs/08-keamanan-dan-audit.md`](docs/08-keamanan-dan-audit.md).

@@ -22,16 +22,23 @@ jobs:
         run: shellcheck setup/setup.sh tools/*.sh
       - name: Validate JSON
         run: node -e 'JSON.parse(require("fs").readFileSync("setup/mcp.json","utf8"))'
-      - name: Pinned files match VERSION
+      - name: Pinned files match VERSION and skill_sha256
         run: |
           v="$(tr -d '[:space:]' < VERSION)"
           test -f "references/skill-upstream-v$v.md"
           test -f "references/heartbeat-v$v.md"
           grep -q "^version: \"$v\"" "references/skill-upstream-v$v.md"
+          sha_file="$(sha256sum "references/skill-upstream-v$v.md" | awk '{print $1}')"
+          sha_hb="$(grep -m1 '^skill_sha256:' "references/heartbeat-v$v.md" | sed 's/skill_sha256: *//; s/"//g' | tr -d '[:space:]')"
+          test -n "$sha_file"
+          test "$sha_file" = "$sha_hb"
           head -1 SKILL.md | grep -q '^---$'
       - name: Setup installs cleanly and leaves the checkout untouched
         run: |
-          HOME="$RUNNER_TEMP/home" AGENT=claude-code bash setup/setup.sh
+          MF_SKIP_FETCH=1 HOME="$RUNNER_TEMP/home" AGENT=muse bash setup/setup.sh
+          test -f "$RUNNER_TEMP/home/workspace/custom-skills/make-fun/SKILL.md"
+          test -f "$RUNNER_TEMP/home/workspace/custom-skills/make-fun/tools/mf.mjs"
+          MF_SKIP_FETCH=1 HOME="$RUNNER_TEMP/home" AGENT=claude-code bash setup/setup.sh
           test -f "$RUNNER_TEMP/home/.claude/skills/make-fun/SKILL.md"
           test -f "$RUNNER_TEMP/home/.claude/skills/make-fun/tools/mf.mjs"
           test -z "$(git status --porcelain)"

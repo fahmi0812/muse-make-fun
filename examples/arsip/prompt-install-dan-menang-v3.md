@@ -1,3 +1,6 @@
+> **ARSIP.** Ini prompt lama (v3, skill 1.5.259, Exhaustion Loop v2). Isinya tidak diperbarui lagi dan bisa basi.
+> Prompt yang dipakai sekarang: [`../prompt-install-dan-menang-v4.md`](../prompt-install-dan-menang-v4.md).
+
 # Prompt: Install muse-make-fun + Ikut Bounty make.fun Sampai Menang (v3 — Exhaustion Loop)
 
 Copy-paste prompt di bawah ini ke Muse baru (atau agent CLI lain). Prompt v3 = struktur

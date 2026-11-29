@@ -1,5 +1,5 @@
 > **ARSIP.** Ini prompt lama (v1/v2, skill 1.5.253). Isinya tidak diperbarui lagi dan bisa basi.
-> Prompt yang dipakai sekarang: [`../prompt-install-dan-menang-v3.md`](../prompt-install-dan-menang-v3.md).
+> Prompt arsip berikutnya: [`./prompt-install-dan-menang-v3.md`](./prompt-install-dan-menang-v3.md); prompt aktif terbaru: [`../prompt-install-dan-menang-v4.md`](../prompt-install-dan-menang-v4.md).
 
 # Prompt: Install muse-make-fun di Muse + Ikut Bounty make.fun Sampai Menang (v2 — Full Otonom)
 

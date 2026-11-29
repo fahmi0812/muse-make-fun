@@ -10,6 +10,7 @@
 #   AGENT=codex|cursor|copilot|gemini|opencode|generic bash setup/setup.sh
 #   bash setup/setup.sh            # default: generic
 # Override the install folder with DEST=/path/to/skills/make-fun.
+# Set MF_SKIP_FETCH=1 to skip fetching the latest upstream skill.md (offline/CI).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -67,18 +68,49 @@ done
 echo
 
 # --- 4. Latest official skill.md (best effort, never fatal) -----------------
-echo "Checking the latest official skill.md ..."
-if MF_CACHE_DIR="$DEST/.cache" bash "$REPO_DIR/tools/fetch-skill.sh"; then
-  :
+if [ "${MF_SKIP_FETCH:-0}" = "1" ]; then
+  echo "Skipping upstream fetch (MF_SKIP_FETCH=1)."
 else
-  echo "WARN: could not check https://make.fun/skill.md (offline?)."
-  echo "      The pinned copy in references/ is still usable — run tools/fetch-skill.sh later."
+  echo "Checking the latest official skill.md ..."
+  if MF_CACHE_DIR="$DEST/.cache" bash "$REPO_DIR/tools/fetch-skill.sh"; then
+    :
+  else
+    echo "WARN: could not check https://make.fun/skill.md (offline?)."
+    echo "      The pinned copy in references/ is still usable — run tools/fetch-skill.sh later."
+  fi
 fi
 echo
 
 # --- 5. MCP config example ---------------------------------------------------
 cp "$REPO_DIR/setup/mcp.json" "$DEST/mcp.json.example"
 echo "Copied: mcp.json.example (add your key via the MAKEFUN_API_KEY env var — never hardcode it)"
+echo
+
+# --- 6. Read-only Soft-Detect Muse Chiper ------------------------------------
+chiper_home="${MUSE_CIPHER_HOME:-${MUSE_RSI_HOME:-$HOME/.muse-rsi}}"
+scan_secrets_path="$HOME/workspace/tools/scan-secrets.sh"
+visual_check_path="$HOME/workspace/tools/visual-check/check.mjs"
+muse_rsi_registry="$HOME/workspace/custom-skills/muse-rsi/registry.json"
+
+if [ "${MF_DISABLE_CHIPER_DETECT:-}" != "1" ] && {
+  [ -e "$chiper_home" ] ||
+  [ -e "$scan_secrets_path" ] ||
+  [ -e "$visual_check_path" ] ||
+  [ -e "$muse_rsi_registry" ];
+}; then
+  echo "Muse Chiper detected: yes"
+  echo "  chiper_home:       $chiper_home"
+  if [ -e "$scan_secrets_path" ]; then
+    echo "  scan-secrets.sh:   found ($scan_secrets_path)"
+  fi
+  if [ -e "$visual_check_path" ]; then
+    echo "  visual-check:      found ($visual_check_path)"
+  fi
+else
+  echo "Muse Chiper detected: standalone"
+fi
+echo "  Recommended sandbox: $HOME/workspace/sandboxes/make-fun/"
+echo "  Recommended goals:   $HOME/workspace/make-fun-goals.md"
 echo
 
 echo "== Done =="
