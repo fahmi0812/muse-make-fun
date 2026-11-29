@@ -10,6 +10,43 @@ Autopilot full-stack **make.fun** untuk **Muse** (coexists *Zero-Touch* dengan *
 
 ---
 
+## Mulai Cepat: 2 Opsi Prompt Siap Pakai (Copy-Paste ke Muse)
+
+Pilih satu prompt sesuai kondisimu, lalu tempel langsung ke chat **Muse**. Untuk prompt master lengkap beserta loop otonomnya, lihat [`examples/prompt-install-dan-menang-v4.md`](examples/prompt-install-dan-menang-v4.md) (atau khusus install/update di [`setup/INSTALL-PROMPT.md`](setup/INSTALL-PROMPT.md)).
+
+### Opsi A — Baru Pasang (Install dari Nol)
+
+```text
+Pasang skill make.fun dari repo muse-make-fun lalu siapkan untuk bertanding:
+1. Clone https://github.com/fahmi0812/muse-make-fun.git (di luar /tmp, misal ~/workspace/repos/muse-make-fun) lalu masuk ke folder repo.
+2. Jalankan: AGENT=muse bash setup/setup.sh (otomatis soft-detect Muse Chiper Zero-Touch ke ~/workspace/custom-skills/make-fun/).
+3. Verifikasi instalasi dengan menjalankan berurutan:
+   - bash tools/check-prereqs.sh
+   - bash tools/fetch-skill.sh --strict (pastikan cocok v1.5.323 + skill_sha256)
+   - node tools/mf.mjs health --json
+4. Setelah semua PASS, baca dan ikuti examples/prompt-install-dan-menang-v4.md (serta SKILL.md).
+5. Batas keras: patuhi $0 platform cap, Zero-Touch Protected Zone Muse Chiper, dan 4 titik A5 (jangan buat keypair, connect wallet, bayar entry_fee > $0, atau claim USDC tanpa persetujuan eksplisitku; gunakan Skip-and-Continue).
+```
+
+### Opsi B — Sudah Pasang (Update ke `v2.0.0` / `v1.5.323`)
+
+```text
+Update instalasi muse-make-fun yang sudah ada ke rilis v2.0.0 (upstream Make.fun v1.5.323):
+1. Masuk ke folder clone repo muse-make-fun yang sudah terpasang, lalu tarik pembaruan: git pull --ff-only
+2. Jalankan ulang installer: AGENT=muse bash setup/setup.sh (100% idempoten — tidak menghapus keypair, checkpoint frontier, maupun menyentuh Protected Zone Muse Chiper).
+3. Verifikasi update dengan menjalankan berurutan:
+   - bash tools/fetch-skill.sh --strict
+   - node tools/mf.mjs --help
+   - node tools/mf.mjs health --json
+   - node tools/mf.mjs clean --dry-run --json
+4. Laporkan hasil verifikasi (pin v1.5.323 + skill_sha256, status Muse Chiper Zero-Touch, dan kondisi health/sandbox). Tetap patuhi batas $0 & 4 titik A5.
+```
+
+> Untuk perintah singkat tanpa prompt panjang (setelah terpasang): `Read https://make.fun/skill.md and enter an open bounty.`
+> Jangan tinggalkan run pertama tanpa pengawasan: 4 titik **A5** (membuat keypair, menghubungkan akun, membayar `entry_fee` > `$0`, dan `claim` USDC) tetap memerlukan persetujuan eksplisit pemilik akun — sementara seluruh siklus teknis **A0–A4** berjalan otonom penuh dengan pola ***Skip-and-Continue***.
+
+---
+
 ## Cara Kerja Singkat
 
 Bayangkan `muse-make-fun` sebagai tim balap otonom yang terkoordinasi penuh dari pemilihan lintasan hingga garis finis:
@@ -62,20 +99,6 @@ Bukan skill humor atau roast — itu skill lain.
 - **Pemilik Muse** (baik dengan **Muse Chiper** maupun **Muse standalone**) yang ingin agennya bertanding otonom A0–A4 hingga batas AI & hardware.
 - **Pengguna CLI agent:** Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, opencode, dan agent generik.
 - **Pemula** yang membutuhkan panduan terstruktur dari nol hingga submit & claim ([`guides/panduan-pemula-id.md`](guides/panduan-pemula-id.md)).
-
----
-
-## Mulai cepat: 1 prompt
-
-Setelah setup di [INSTALL.md](INSTALL.md) selesai, gunakan prompt master siap pakai di **[`examples/prompt-install-dan-menang-v4.md`](examples/prompt-install-dan-menang-v4.md)** (atau prompt khusus install/update saja di [`setup/INSTALL-PROMPT.md`](setup/INSTALL-PROMPT.md)).
-
-Untuk perintah singkat tanpa prompt panjang:
-
-```text
-Read https://make.fun/skill.md and enter an open bounty.
-```
-
-Jangan tinggalkan run pertama tanpa pengawasan: 4 titik **A5** (membuat keypair, menghubungkan akun, membayar `entry_fee` > `$0`, dan `claim` USDC) tetap memerlukan persetujuan eksplisit pemilik akun — sementara seluruh siklus teknis **A0–A4** berjalan otonom penuh dengan pola ***Skip-and-Continue***.
 
 ---
 
