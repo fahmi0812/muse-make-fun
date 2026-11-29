@@ -23,7 +23,15 @@ jobs:
           set -e
           if [ "$code" -eq 3 ]; then
             echo "stale=true" >> "$GITHUB_OUTPUT"
-            echo "latest=$(grep -m1 '^version:' .cache/skill-upstream-latest.md | sed 's/version: *//; s/\"//g')" >> "$GITHUB_OUTPUT"
+            latest="$(grep -m1 '^version:' .cache/skill-upstream-latest.md | sed 's/version: *//; s/"//g' | tr -d '[:space:]')"
+            latest_sha="$(sha256sum .cache/skill-upstream-latest.md | awk '{print $1}')"
+            hb_sha=""
+            if [ -f .cache/heartbeat-latest.md ]; then
+              hb_sha="$({ grep -m1 '^skill_sha256:' .cache/heartbeat-latest.md || true; } | sed 's/skill_sha256: *//; s/"//g' | tr -d '[:space:]')"
+            fi
+            echo "latest=$latest" >> "$GITHUB_OUTPUT"
+            echo "latest_sha=$latest_sha" >> "$GITHUB_OUTPUT"
+            echo "hb_sha=$hb_sha" >> "$GITHUB_OUTPUT"
           elif [ "$code" -ne 0 ]; then
             exit "$code"
           fi
@@ -32,11 +40,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LATEST: ${{ steps.cmp.outputs.latest }}
+          LATEST_SHA: ${{ steps.cmp.outputs.latest_sha }}
+          HB_SHA: ${{ steps.cmp.outputs.hb_sha }}
         run: |
           pinned="$(tr -d '[:space:]' < VERSION)"
-          title="Upstream make.fun skill is v$LATEST (pinned v$pinned)"
+          pinned_sha="$(sha256sum "references/skill-upstream-v$pinned.md" | awk '{print $1}' || true)"
+          if [ "$LATEST" = "$pinned" ]; then
+            title="Upstream Make.fun skill drift under v$LATEST (sha ${LATEST_SHA:0:8})"
+          else
+            title="Upstream make.fun skill updated to v$LATEST (pinned v$pinned)"
+          fi
           if gh issue list --state open --search "$title in:title" --json number --jq 'length' | grep -qv '^0$'; then
             echo "Issue already open."
             exit 0
           fi
-          gh issue create --title "$title" --body "tools/fetch-skill.sh found make.fun skill.md v$LATEST, but VERSION pins v$pinned. Run \`bash tools/fetch-skill.sh\`, update references/, VERSION and SKILL.md, then open a PR."
+          gh issue create --title "$title" --body "tools/fetch-skill.sh --strict detected upstream drift: latest v$LATEST (sha256: \`$LATEST_SHA\`, heartbeat skill_sha256: \`${HB_SHA:-none}\`) vs pinned v$pinned (sha256: \`${pinned_sha:-missing}\`). Run \`bash tools/fetch-skill.sh\`, update references/, VERSION and SKILL.md, then open a PR."

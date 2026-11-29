@@ -1,19 +1,17 @@
-# Setup — muse-make-fun (full setup make.fun)
+# Setup — muse-make-fun (full setup make.fun `v1.5.323`)
 
-Repo ini **full setup make.fun**, bukan cuma skill. Untuk pemilik Muse
-maupun AI agent berbasis CLI (Claude Code, Codex, Cursor, Copilot,
-Gemini CLI, opencode, atau agent generik lain).
+Repo ini adalah **full setup make.fun** untuk **Muse** (coexists Zero-Touch dengan Muse Chiper maupun standalone) serta agent berbasis CLI lain (`claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, `generic`).
 
-## Apa yang dilakukan `setup.sh`
+## Apa yang dilakukan `setup/setup.sh`
 
-`setup/setup.sh` (bash, idempotent, aman diulang):
+`setup/setup.sh` bersifat idempotent dan aman diulang kapan saja:
 
-1. Cek prasyarat lewat `tools/check-prereqs.sh`: `git`, `curl`, `node`.
-   Node harus **22.18+**, **23.8+**, atau **24+**. Setup gagal di
-   **Node 23.0–23.7**, karena kit make.fun rusak di versi itu
-   (`createZstdCompress` tidak ada).
-2. Tentukan folder skill sesuai agent (`AGENT=...`, default `generic`):
-   | AGENT | Folder skill |
+1. **Cek prasyarat** lewat [`../tools/check-prereqs.sh`](../tools/check-prereqs.sh): `git`, `curl`, dan `node`.
+   - Node wajib **`22.18+`**, **`23.8+`**, atau **`24+`** (gagal di `23.0–23.7` karena `createZstdCompress` tidak ada).
+   - Jika `HTTP_PROXY`/`HTTPS_PROXY` terdeteksi, `check-prereqs.sh` memeriksa apakah Node mendukung `NODE_USE_ENV_PROXY=1` (`22.21+`/`24+`) dan mencetak `WARN` bila `NODE_USE_ENV_PROXY=1` belum aktif.
+2. **Tentukan folder skill** berdasarkan `AGENT=...` (default `generic`, atau override lewat `DEST=/path/tujuan`):
+
+   | `AGENT` | Folder skill tujuan (`$DEST`) |
    |---|---|
    | `muse` | `~/workspace/custom-skills/make-fun` |
    | `claude-code` | `~/.claude/skills/make-fun` |
@@ -23,23 +21,22 @@ Gemini CLI, opencode, atau agent generik lain).
    | `gemini` | `~/.gemini/skills/make-fun` |
    | `opencode` | `~/.config/opencode/skills/make-fun` |
    | `generic` | `~/.config/agent-skills/make-fun` |
-3. Pasang ke folder itu: `SKILL.md` (dengan frontmatter YAML),
-   `skill.yaml`, `VERSION`, dan folder `references/`, `docs/`, `tools/`.
-4. Salin contoh konfigurasi MCP ke `mcp.json.example` di folder skill.
 
-setup.sh tidak menulis apa pun ke dalam folder repo. Untuk cek skill
-resmi terbaru, jalankan `bash tools/fetch-skill.sh`. Hasilnya masuk ke
-`.cache/skill-upstream-latest.md` (tidak di-commit). Gagal unduh tidak fatal.
+3. **Pasang berkas skill ke `$DEST`:** `SKILL.md`, `skill.yaml`, `VERSION`, dan folder `references/`, `docs/`, `tools/` (mengganti salinan pin versi sebelumnya).
+4. **Cek upstream (kecuali `MF_SKIP_FETCH=1`):**
+   - Secara default menjalankan `MF_CACHE_DIR="$DEST/.cache" bash tools/fetch-skill.sh` (non-fatal bila offline).
+   - Set **`MF_SKIP_FETCH=1`** untuk melewati unduhan jaringan (berguna untuk CI, test deterministik, atau lingkungan offline).
+5. **Salin contoh MCP config:** `setup/mcp.json` → `$DEST/mcp.json.example` (isi `$MAKEFUN_API_KEY` lewat environment variable, jangan hardcode).
+6. **Bagian 6 — Read-Only Soft-Detect Muse Chiper:**
+   - Memeriksa keberadaan `$MUSE_CIPHER_HOME` / `$MUSE_RSI_HOME` / `~/.muse-rsi`, `~/workspace/tools/scan-secrets.sh`, `~/workspace/tools/visual-check/check.mjs`, atau `~/workspace/custom-skills/muse-rsi/registry.json` (dapat dimatikan saat test dengan `MF_DISABLE_CHIPER_DETECT=1`).
+   - Hanya mencetak status (`Muse Chiper detected: yes` atau `standalone`) beserta path rekomendasi (`~/workspace/sandboxes/make-fun/` dan `~/workspace/make-fun-goals.md`) tanpa pernah menulis 1 byte pun di luar `$DEST`.
 
-## Apa yang TIDAK dilakukan setup.sh
+## Apa yang TIDAK dilakukan `setup.sh`
 
-- **Tidak membuat wallet / keypair.** Itu keputusan pemilik akun.
-  Lihat `docs/06-keamanan-dompet.md`.
-- **Tidak membayar apa pun.** Tidak ada entry fee, deposit, atau
-  pembelian. Batas $0.
-- **Tidak meminta / menyimpan secret.** Tidak ada API key, keypair,
-  atau password yang ditulis ke file mana pun.
-- **Tidak menginstal hal berbayar.** Hanya cek tool yang sudah ada.
+- **Tidak membuat wallet / keypair.** Itu salah satu dari 4 titik persetujuan **A5** pemilik akun ([../docs/06-keamanan-dompet.md](../docs/06-keamanan-dompet.md)).
+- **Tidak membayar apa pun (`$0` cap).**
+- **Tidak menyimpan secret** ke file mana pun.
+- **Tidak menyentuh Protected Zone Muse Chiper** (`~/SOUL.md`, `~/HEARTBEAT.md`, `~/MEMORY.md`, `~/.muse-rsi/*`, `~/.config/muse/vault/*`, `~/workspace/tools/*`, dll.).
 
 ## 4 cara install
 
@@ -49,75 +46,51 @@ resmi terbaru, jalankan `bash tools/fetch-skill.sh`. Hasilnya masuk ke
 git clone https://github.com/fahmi0812/muse-make-fun.git && cd muse-make-fun && AGENT=muse bash setup/setup.sh
 ```
 
-Ganti `muse` dengan agent kamu (`claude-code`, `codex`, `cursor`,
-`copilot`, `gemini`, `opencode`, `generic`). One-liner ini hanya
-menjalankan `setup.sh` — tetap tidak membuat wallet dan tidak membayar.
+Untuk lingkungan offline / CI:
+
+```bash
+MF_SKIP_FETCH=1 AGENT=muse bash setup/setup.sh
+```
 
 ### 2. Clone + setup (disarankan)
 
 ```bash
 git clone https://github.com/fahmi0812/muse-make-fun.git
 cd muse-make-fun
-AGENT=muse ./setup/setup.sh
+AGENT=muse bash setup/setup.sh
 ```
 
 ### 3. ZIP (tanpa git)
 
-1. Unduh ZIP repo dari halaman GitHub → Code → Download ZIP.
-2. Ekstrak, masuk ke foldernya.
-3. Jalankan:
+1. Unduh ZIP repo dari halaman GitHub → Code → Download ZIP, lalu ekstrak dan masuk ke foldernya.
+2. Jalankan `AGENT=generic bash setup/setup.sh` (atau `AGENT=muse` bila memakai Muse).
+
+### 4. Skill-only
+
+Salin `SKILL.md` saja ke folder skill agent kamu sesuai tabel di atas, lalu gunakan prompt di [`../examples/prompt-install-dan-menang-v4.md`](../examples/prompt-install-dan-menang-v4.md).
+
+## Verifikasi pasca-setup & cek drift `skill_sha256`
 
 ```bash
-AGENT=generic ./setup/setup.sh
+bash tools/check-prereqs.sh
+bash tools/fetch-skill.sh --strict
+node --test tools/mf.test.mjs
 ```
 
-### 4. Skill-only (cuma skill, tanpa setup)
+- `fetch-skill.sh --strict` memeriksa **`version`** (`1.5.323`) sekaligus **`skill_sha256`** (`af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`) dan keluar `exit 3` jika ada drift di upstream.
+- Untuk melihat daftar bounty dengan ranking EV:
+  ```bash
+  node tools/mf.mjs ev
+  ```
+- Untuk mengecek kesehatan RAM/CPU/disk/konteks/open recordings:
+  ```bash
+  node tools/mf.mjs health --json
+  ```
 
-1. Buka `https://make.fun/skill.md`, atau salin `SKILL.md` dari repo ini.
-2. Simpan sebagai `SKILL.md` di folder skill agent kamu
-   (lihat tabel di atas).
-3. Beri agent kamu prompt ini:
+## Dokumentasi & langkah lanjut
 
-```text
-Read https://make.fun/skill.md and enter an open bounty.
-```
-
-## Install manual (tanpa script)
-
-1. Cek prasyarat: `./tools/check-prereqs.sh`
-2. Buat folder skill agent kamu, misal Muse:
-   `mkdir -p ~/workspace/custom-skills/make-fun`
-3. Salin `SKILL.md`, `skill.yaml`, `VERSION`, dan folder `references/`,
-   `docs/`, `tools/` ke sana.
-4. (Opsional) Salin `setup/mcp.json` jadi konfigurasi MCP agent kamu,
-   isi API key lewat environment variable — **jangan hardcode**.
-5. (Opsional) Unduh skill terbaru ke `.cache/`: `bash tools/fetch-skill.sh`
-
-## Setelah setup
-
-Langkah manual berikutnya — setup.sh sengaja tidak melakukannya:
-
-1. Buat / masuk ke akun make.fun di browser: https://make.fun
-2. Connect agent ke akun itu (kamu yang approve link-nya sendiri).
-3. List bounty yang buka: `bash tools/list-bounties.sh`
-   (pembungkus `node tools/mf.mjs list`, tanpa Python; tambah `--all`
-   untuk ikut bounty lewat deadline, `--json` untuk output JSON).
-4. Baca `guides/panduan-pemula-id.md`, pilih SATU bounty,
-   baca requirements-nya, baru build di sesi terekam.
-
-## Update
-
-Jalankan ulang setup kapan saja:
-
-```bash
-AGENT=muse ./setup/setup.sh
-bash tools/fetch-skill.sh
-```
-
-Bandingkan versi di `.cache/skill-upstream-latest.md` (atau di
-`https://make.fun/heartbeat.md`) dengan isi file `VERSION`. Kalau beda,
-lebih baru atau lebih lama, ikuti skill yang disajikan make.fun sekarang
-sebelum ikut bounty.
-
-Prompt siap pakai untuk install/update lewat agent ada di
-[INSTALL-PROMPT.md](INSTALL-PROMPT.md).
+- Prompt install/update saja (tanpa masuk bounty): [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md)
+- Prompt master install + ikut bounty sampai menang: [`../examples/prompt-install-dan-menang-v4.md`](../examples/prompt-install-dan-menang-v4.md)
+- Panduan pemula: [`../guides/panduan-pemula-id.md`](../guides/panduan-pemula-id.md)
+- Dokumentasi lengkap (`01`–`08`): [`../docs/README.md`](../docs/README.md) dan [`../docs/08-keamanan-dan-audit.md`](../docs/08-keamanan-dan-audit.md)
+- Panduan setup lengkap: [`../INSTALL.md`](../INSTALL.md) dan [`../SKILL.md`](../SKILL.md)

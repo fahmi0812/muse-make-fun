@@ -1,0 +1,57 @@
+{
+  "slug": "example-bounty-slug",
+  "mode": "exhaustion",
+  "horizon": "marathon",
+  "category": "code",
+  "primaryMetric": "score",
+  "primaryDirection": "max",
+  "primarySaturation": 1000000,
+  "tieBreakMetric": "size_compressed",
+  "tieBreakDirection": "min",
+  "tieBreakTarget": 526,
+  "cutoff": 1000000,
+  "tieBreakCutoff": 536,
+  "margin": 10,
+  "maxRemainingGain": 100,
+  "shiftAfterStale": 3,
+  "maxStale": 5,
+  "minExhaustedClasses": 4,
+  "notApplicableClasses": [],
+  "strategyClasses": [
+    "algorithmic-rewrite",
+    "data-structure",
+    "compiled-native-wasm",
+    "domain-oracle-book",
+    "compression",
+    "syntax-golf"
+  ],
+  "deadlineIso": "2026-12-05T23:59:00Z",
+  "deadlineBufferMin": 15,
+  "batchMaxMinutes": 35,
+  "batchMaxIterations": 20,
+  "goalFile": "~/workspace/make-fun-goals.md",
+  "budget": {
+    "maxIterations": 80,
+    "timeMinutes": 480,
+    "startedAt": "2026-11-29T00:00:00Z"
+  },
+  "hardware": {
+    "maxWorkers": 3,
+    "ramPctTiers": [8, 15, 25],
+    "ramMbTiers": [512, 1024, 2048],
+    "loadRatioTiers": [2.5, 1.25, 0.85],
+    "diskMbTiers": [1024, 2048, 5120],
+    "contextLimitBytes": 134217728,
+    "contextPctTiers": [92, 85, 75],
+    "recordingsTiers": [8, 7, 6],
+    "autoCleanSandbox": true,
+    "sandboxDir": "~/workspace/sandboxes/make-fun"
+  },
+  "museChiper": {
+    "disableDetect": false
+  },
+  "tokenCostUsd": 0,
+  "prizeTargetUsd": 500,
+  "hardeningRequired": true,
+  "hardeningPassed": false
+}

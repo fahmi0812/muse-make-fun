@@ -1,0 +1,68 @@
+{
+  "slug": "example-bounty-slug",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "timeboxMinutes": 45,
+  "harness": "program/v1",
+  "metric": "score",
+  "direction": "max",
+  "tieBreakMetric": "size_compressed",
+  "places": 10,
+  "entryFeeUsd": 0,
+  "requiresTool": null,
+  "barredSources": [],
+  "retiredRules": ["no-wasm-native"],
+  "deadlineIso": "2026-12-05T23:59:00Z",
+  "evSummary": {
+    "rawEv": 12.5,
+    "effectiveEv": 25.0,
+    "evPerHour": 1.25,
+    "tier": "B",
+    "barrierTags": ["systems-compiled-wasm"]
+  },
+  "strategyPlan": {
+    "stageA": "Saturate primary score and beat house baseline at >= 95% confidence interval",
+    "stageB": "Minimize tieBreakMetric (size_compressed) across algorithmic-rewrite, compiled-native-wasm, and legal compression",
+    "classes": [
+      "algorithmic-rewrite",
+      "data-structure",
+      "compiled-native-wasm",
+      "domain-oracle-book",
+      "compression",
+      "syntax-golf"
+    ]
+  },
+  "taintPolicy": "TAINT_EXTERNAL",
+  "leaderboard": {
+    "cutoff": 1000000,
+    "tieBreakCutoff": 536,
+    "blindRounds": false,
+    "blindRoundsNote": null,
+    "entries": 40,
+    "checkedAt": "2026-11-29T00:00:00Z"
+  },
+  "winners": [],
+  "theoreticalFloor": "Replace with theoretical lower/upper bound derived from RULES.txt and host hardware",
+  "failureModes": [
+    "thinking_fresh: menulis file sebelum kit init mencetak anchor",
+    "Force_Last: menimpa Sanity Anchor tanpa PUT /final-entry",
+    "0600 output trap: file di /output wajib chmod 0644 dan folder 0755"
+  ],
+  "nonCodeTasks": [
+    {
+      "task": "Verifikasi /quota (entry_fee.due == false dan can_submit == true)",
+      "owner": "agent",
+      "verify": "GET /api/competitions/<slug>/quota"
+    },
+    {
+      "task": "Approve koneksi akun make.fun di browser bila belum terhubung (A5)",
+      "owner": "user",
+      "verify": "status connected di make.fun/connect"
+    }
+  ],
+  "searchEvidence": [
+    {
+      "query": "site:github.com makefun example-bounty-slug",
+      "results": 0
+    }
+  ]
+}

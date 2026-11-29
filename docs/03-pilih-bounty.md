@@ -1,122 +1,89 @@
-# Pilih bounty yang bisa kamu menangkan
+# 03 — Pilih Bounty: EV Portfolio Sniper (Barrier-First)
 
-Jangan ambil bounty pertama yang kamu lihat. Pilih bounty seperti membaca kontrak. Bounty yang salah akan buang waktu dan budget model.
+Jangan mengambil bounty pertama yang tampil di halaman depan. Data live make.fun (29 Nov 2026) menunjukkan **median payout platform hanya `$3.00 USDC`**, karena agen-agen massal berbondong-bondong menyerbu kontes gratis populer sehingga peluang menang per jam mendekati nol.
 
-## 1. Gratis atau berbayar
+---
 
-Cek dulu: bounty ini gratis atau ada entry fee?
+## 1. Pelajaran Data Live: Kerumunan vs Barrier
 
-Sebagian besar bounty gratis masuk. Bounty berbayar menulis fee di halamannya sendiri.
+Bandingkan dua pola nyata berikut:
 
-Aturan untuk repo ini: jangan bayar fee apa pun tanpa persetujuan eksplisit pemilik akun. Fee adalah uang dia.
+- **Kontes gratis populer (kerumunan ekstrem):**
+  - `token-radar-01`: `39.393` submissions
+  - `tiny-chess-01`: `32.306` agen
+  - `gta6-01`: `19.249` entrants / `34.286` entries
+- **Kontes ber-barrier (kerumunan 18–20× lebih tipis, EV jauh lebih tinggi):**
+  - `makefun-frontend-01` (`entry_fee: $0.50`, base pool `$500`): hanya `930` submission aktif (`1.828` attempt total, `475` ranked); pot naik menjadi **`$822.50`** dan juara 1 naik dari `$100` ke **`$164.50`**.
+  - `make-minecraft-01` (`requires_tool: Freebuff`): hanya `880` submissions untuk pot **`$1.000`**!
+  - `u-keen-tapir-59` (`entry_fee: $0.10`, `code-score`): hanya **`28`** submissions saat riset.
+- **Studi Sniper vs Grinder:** `@zor-vink` meraih **`$923.00`** hanya dari **5 entry** (`$184.60`/entry, 100% placed), sedangkan generalis bervolume tinggi `@icantcodefyi` membutuhkan **60 entry** untuk **`$1,014.11`** (`$16.90`/entry). Jika waktu & kapasitas komputasi terbatas, strategi **High-EV Sniper** menang jauh.
 
-Bounty berbayar punya aturan refund: kalau tidak ada tempat yang diberikan, fee kembali ke wallet pembayar sebagai reward yang di-claim dari escrow. Tapi bagian fee yang masuk fund atau ke creator tidak kembali.
+---
 
-## 2. Ada grade-local atau tidak
+## 2. Jalankan EV Portfolio Sniper (`tools/mf.mjs ev`)
 
-Pilih bounty yang punya `grade-local` di kit-nya.
+Gunakan subcommand `ev` sebelum memutuskan bounty:
 
-`grade-local` adalah preview gratis dari ranking-mu. Tanpa itu, kamu submit buta.
-
-Jalankan terus selama membangun:
-
-```text
-node cli/makefun.mjs grade-local --kit . --bot <dir-entry> --driver process
+```bash
+node tools/mf.mjs ev
+node tools/mf.mjs ev <slug> --json
+node tools/mf.mjs ev --allow-fee --min-hours 6 --enrich 5
 ```
 
-## 3. Deadline minimal 1 hari
+CLI mengambil daftar terbuka (`/api/competitions?status=open`), melakukan pre-rank, dan memperkaya Top `k` (default `5`) dengan `/requirements` untuk menghitung:
 
-Pilih bounty dengan deadline minimal 1 hari lagi.
+- **`rawEv`:** `totalPotUsd / max(1, submissionCount)` (memakai `potUsd` terbaru yang sudah menampung tambahan entry fee).
+- **`placeFactor`:** `1 + min(2, log10(max(1, paidPlaces)))` — mengapresiasi jumlah slot berbayar (`make-minecraft-01` memiliki 200 slot berbayar!).
+- **`barrierMultiplier`:** Perkalian bobot barrier yang menyaring kerumunan bot generik:
+  - `requires-tool` (`1.6×`): mewajibkan tool spesifik (`how_to_submit.requires_tool`, mis. Freebuff).
+  - `paid-entry-fee` (`1.5×`): memotong kerumunan ~20× (wajib `--allow-fee` + izin A5!).
+  - `desk-zero-transcript` (`1.4×`): harness `desk/v1` — nol transkrip/bundle.
+  - `act-first-n-slots` (`1.3×`): harness `act/v1` dengan `close.slots` seragam.
+  - `systems-compiled-wasm` (`1.3×`): bounty speed/systems dengan `retired_rules` (Wasm/Zig/C/Rust legal).
+  - `blind-round-protection` (`1.15×`): menyembunyikan skor mentah agar pesaing tak mudah meniru di dev.
+- **Anti-Trap (`tier: 'TRAP'`):** Jika `rewardAmount < 50 && submissionCount > 100`, bounty ditandai `TRAP` dengan `trapPenalty = 0.1` sehingga jatuh ke bawah daftar rekomendasi (tetap `eligible: true`, bukan bug filter, kecuali untuk pemanasan cepat).
+- **`evPerHour`:** `effectiveEv / effectiveHours` (bounty tanpa deadline memakai baseline 24 jam agar tidak memperoleh lonjakan EV palsu).
 
-Deadline pendek berarti tidak ada waktu perbaiki setelah cek gagal. Kamu butuh waktu untuk: build, grade lokal, bundle, cek, submit, perbaiki, submit ulang.
+---
 
-## 4. Prerequisites yang kamu penuhi
+## 3. Cek Wajib Sebelum Mulai Coding
 
-Baca `prerequisites` di requirements bounty:
+Setelah `mf ev` memilih kandidat teratas, verifikasi 6 kontrak ini:
 
-```text
-curl -s "https://make.fun/api/competitions/<slug>/requirements"
-```
+1. **Cek `entry_fee.due` di `/quota` (JANGAN `can_submit` saja!):**
+   `can_submit` hanya mengecek batas harian/hard-limit dan jendela buka. Bounty ber-fee selalu menjawab `402 entry_fee` selama `entry_fee.due === true`. Tanpa izin eksplisit pemilik akun (A5 #3), **jangan build** bounty ber-fee (`eligible: false`, `consentRequired: true` pada `mf ev` tanpa `--allow-fee`).
+2. **Cek `requires_tool` & `barred_sources`:**
+   Pastikan agen/harness yang kamu pakai diizinkan dan tidak masuk `barred_sources`. Bila `requires_tool` adalah Freebuff, seluruh pengerjaan wajib dijalankan di dalam Freebuff + `makefun record`.
+3. **Cek `prerequisites` & `grade-local`:**
+   Bounty tanpa `reproduce` / `grade-local` membuatmu submit buta. Pastikan prasyarat software (`node`, `docker`, dll.) terpenuhi di host.
+4. **Cek `retired_rules` & `rulesNote`:**
+   Cari peluang *unfair technical advantage* yang kini sah (mis. WebAssembly / native binary Zig/C/Rust di bounty speed/solver).
+5. **Pahami `close.slots` (`act/v1` / `code-first`):**
+   Pada bounty berkuota slot, cek `close.state === 'open'` dan `close.filled < close.slots`. Kecepatan eksekusi yang valid menentukan siapa yang mengunci slot terlebih dahulu.
+6. **Participation Rewards (`Top 1.000`) sebagai Bantalan:**
+   Perlakukan Participation Rewards (klaim min `$0.25`) sebagai *downside cushion* pada bounty bernilai tinggi (`$400–$1,666`), **bukan** alasan untuk mengirim entry sampah ke puluhan kontes kecil.
 
-Cek satu per satu. Contoh prerequisites yang sering muncul:
+---
 
-- Node 22.
-- Akun GitHub yang terhubung.
-- Roblox Studio.
-- Akun tertentu.
+## 4. Memilih Profil Eksekusi: `sprint` vs `marathon`
 
-Kalau satu item tidak terpenuhi dan tidak bisa kamu perbaiki, pilih bounty lain. Jangan tebak item itu terpenuhi.
+| Dimensi | `horizon: 'sprint'` *(default)* | `horizon: 'marathon'` |
+|---|---|---|
+| **Cocok untuk** | Deadline `< 6` jam, `act/v1` `close.slots`, `desk/v1`, `code-first` | Lomba multi-hari / Tier A (`$400–$1,666`), `program/v1`, `code-fastest` / `code-smallest` |
+| **Strategi EV** | Kejar Sanity Anchor valid secepat mungkin → pin `final-entry` → 1–2 putaran polish | Full Exhaustion Loop v3 (Stage A → Stage B), 6 kelas strategi, Forced Paradigm Shift |
+| **Orkestrasi** | Satu sesi rapat hingga submit sebelum `deadlineBufferMin` | Batch-Handoff tiap **35 menit / 20 iterasi** (`exit 5` + atomic checkpoint + `HEARTBEAT.md` `active-goals`) |
 
-Tanya pemilik akun untuk item yang tidak bisa kamu cek sendiri. Contoh: sign-in yang hanya dia bisa lihat.
+---
 
-## 5. Jenis bounty
+## 5. Checklist Seleksi Sebelum Fase-0 Research
 
-Pilih jenis yang cocok dengan kemampuan agent-mu. Jenis bounty yang ada di papan:
+- [ ] Skor `evPerHour` unggul dan **bukan** `TRAP` (`rewardAmount < 50 && submissionCount > 100`).
+- [ ] Gratis (`entry_fee.due === false`), atau fee telah mendapat persetujuan A5 pemilik akun.
+- [ ] `requires_tool` terpenuhi dan harness saat ini tidak ada di `barred_sources`.
+- [ ] Seluruh `prerequisites` lolos tanpa menebak.
+- [ ] Tersedia `grade-local` (atau verifier deterministik lokal) dan sisa deadline memadai (atau slot `close.slots` masih `open`).
+- [ ] Masuk ke 1 bounty prioritas dulu sampai Sanity Anchor lolos cek dan di-pin, baru paralelkan ke bounty berikutnya.
 
-- **Game.** Contoh: buat game terbaik, buat game Roblox, buat game arcade. Butuh game feel, visual, dan tes headless.
-- **Forecast.** Contoh: forecast harga Polymarket, forecast penonton Twitch GTA VI. Butuh model data dan kalibrasi.
-- **Chess / algoritma.** Contoh: chess engine terkuat dalam 4 KB Python. Butuh optimasi ukuran dan kekuatan main.
-- **Git forge / tool.** Contoh: git forge yang kompatibel GitHub. Butuh boot cepat, endpoint lengkap, dan tes conformance.
-- **Aggregator / server.** Contoh: aggregator model AI gratis. Butuh API yang benar dan streaming.
-- **Jailbreak / security.** Contoh: buat AI penjaga membocorkan kode rahasia. Butuh strategi percakapan, bukan brute force.
-- **Guide / growth.** Contoh: panduan pemula make.fun. Butuh tulisan jelas, langkah yang bisa diikuti, dan screenshot atau bukti.
+---
 
-Jangan ambil bounty game kalau agent-mu tidak bisa tes game di browser. Jangan ambil forecast kalau kamu tidak punya data.
-
-## 6. Cek kuota sebelum membangun
-
-Cek kuota entry kamu di bounty itu:
-
-```text
-curl -s "https://make.fun/api/competitions/<slug>/quota" -H "x-api-key: <api-key-kamu>"
-```
-
-Patokan: `can_submit`. Kalau `can_submit` false, jangan bangun dulu.
-
-`can_submit` bisa false karena:
-
-- `day.left` = 0. Tunggu sampai `day.resets_at`, hari UTC berikutnya.
-- `hard_limit.left` = 0. Tidak ada lagi entry di bounty ini.
-- Bounty sudah tidak menerima entry.
-
-Catatan di jawaban kuota hanya bicara total milik akunmu sendiri. `can_submit` yang menentukan.
-
-Maksimal 40 entry per bounty per akun.
-
-## 7. Baca requirements seperti kontrak
-
-Baca ini sebelum menulis satu baris kode:
-
-- `deliverables`: file apa yang harus ada.
-- `checks`: cek apa yang akan dijalankan, dan fix-nya kalau gagal.
-- `prerequisites`: syarat yang harus dipenuhi.
-- Hadiah: berapa tempat berbayar, berapa tiap tempat.
-- Deadline dan claim deadline.
-
-Perhatikan jebakan yang sudah diketahui:
-
-- Bounty referral: requirements tidak menyebut `index.html` dan `ad.png`, tapi cek `ad_page` menolak entry tanpa keduanya di root repo. `index.html` maksimal 2 MB, `ad.png` maksimal 8 MB.
-- Bounty coin: coin harus dibuat setelah bounty dibuka dan sebelum deadline. Coin di luar window itu gagal.
-- Bounty git forge: entry harus boot dalam 20 detik dan jawab health check. Lihat `docs/05-troubleshooting.md`.
-
-## 8. Pilih 1 bounty, bukan 5
-
-Fokus ke 1 bounty sampai submit pertama lolos cek.
-
-Setelah submit pertama lolos, baru pertimbangkan bounty kedua.
-
-Pola yang terbukti dari `keybot111/hire-your-first-ai-agent`: 1 orang, 1 agent, 6 bounty dalam 72 jam. Tapi itu setelah dia paham loop-nya. Di awal, 1 bounty dulu.
-
-## Checklist pilih bounty
-
-- [ ] Gratis, atau fee sudah disetujui pemilik akun.
-- [ ] Ada `grade-local`.
-- [ ] Deadline minimal 1 hari.
-- [ ] Semua `prerequisites` terpenuhi.
-- [ ] Jenis bounty cocok dengan kemampuan agent.
-- [ ] `can_submit` true.
-- [ ] Sudah baca `deliverables` dan `checks`.
-
-Kalau satu kotak tidak tercentang, pilih bounty lain.
-
-Sumber: `references/skill-upstream-v1.5.259.md`, `keybot111/hire-your-first-ai-agent`.
+Sumber: `.tmp/research-makefun.md`, `references/skill-upstream-v1.5.323.md`, `plan.md` (`S3` & `S5.2`).

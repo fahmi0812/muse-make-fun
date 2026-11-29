@@ -1,100 +1,72 @@
-# Pola entry menang — yang dipelajari, bukan yang dicopy
+# Pola entry menang — terverifikasi live 29 Nov 2026
 
 > Aturan: pelajari polanya, jangan copy kodenya. Copy file-for-file
-> entry akun lain ditolak make.fun. Semua entry di bawah ini repo
-> publik yang terverifikasi 21 Nov 2026. Link saja, tidak ada kode
-> mereka di sini.
+> entry akun lain ditolak make.fun (`duplicate_snapshot` / `thinking_own_work`).
+> Semua profil dan angka di bawah ini diambil langsung dari leaderboard dan
+> halaman profil publik `https://make.fun/rankings` per **29 November 2026**.
 
-## 1. Emberfall — game arena-survival ($1.000)
+## 1. `@zor-vink` — High-EV Sniper (`$923.00` dari 5 entry, 100% placed)
 
-- Repo: https://github.com/Alanzcrew/emberfall
-- Bounty: "Make the best game", $1.000 USDC.
+- Bounty kunci:
+  - `gta6-01` (#1, `$500.00`): *36 story missions, 5-star dispatch, air unit*.
+  - `best-game-01` (#1, `$400.00`): *7 nights, 6 shells, 8 spirits, 18 recipes, 3 bosses*.
+  - `github-core-clone-01` (#4, `$20.00`): *Static C forge v3* (`370.561 µs`).
+  - `tiny-chess-01` (#41, Elo `2.112`, `640/640`).
 - Yang bikin kuat:
-  - **Headless autopilot + simulasi.** Ada `simulate.mjs` (cek headless)
-    dan `race.mjs` (adu v2 vs v3). Hasilnya terukur: v3 menang 6/6 seed
-    dengan driver klasik dan 6/6 dengan smart picker.
-  - **Scope kecil tapi dalam.** 2D canvas murni, tanpa library,
-    tanpa network. 10 musuh, bukan 100 fitur setengah jadi.
-  - **Iterasi berbasis data.** v2 → v3 bukan tebak-tebakan, tapi hasil
-    race yang sama, seed yang sama.
+  - **Sniper EV tinggi (`$184.60`/entry):** alih-alih mengejar puluhan micro-bounty `$2`, `@zor-vink` memusatkan seluruh iterasi pada pot terbesar dengan kedalaman sistem nyata.
+  - **Kedalaman konten + lolos Human Finalist Review:** puluhan misi, sistem progresi lengkap, tanpa dead-end saat dimainkan langsung oleh juri manusia maupun saat di-render ke 3 screenshot `dossier-view/v1`.
 - Pola yang dicopy:
-  - Buat harness tes yang bisa jalan tanpa browser/GUI.
-  - Ukur sebelum dan sesudah perubahan, seed tetap.
-  - Kecilkan scope sampai selesai, lalu poles.
+  - Pilih 1–2 bounty bernilai besar lewat `mf ev`, investasikan waktu penuh, dan bangun sistem utuh yang tampak kaya di screenshot sekaligus nyata saat dimainkan.
 
-## 2. Free model aggregator — server API ($500)
+## 2. `@superskie` — UI/UX + Multimodal Judge Specialist (`$696.15`, 31/33 placed, 7 wins)
 
-- Repo: https://github.com/masboyganteng/makefun-free-model-aggregator
-- Bounty: "The best free AI model aggregator", $500 USDC.
+- Bounty kunci:
+  - `makefun-frontend-01` (#1, `$164.50`): *Clearboard* (mengungguli kontes ber-`entry_fee` `$0.50` yang hanya berisi 475 ranked).
+  - `gta6-01` (#3, `$150.00`), `news-image` (2× #1 `$50.00`), `ai-happy-01` (#1 `$50.00`), `coolest-art-01` (#1 `$50.00`).
 - Yang bikin kuat:
-  - **Satu server, dua API.** Melayani OpenAI Chat Completions dan
-    Anthropic Messages API di atas 10 provider — satu entrypoint jelas.
-  - **Bisa dicoba cepat.** `node main.ts --list` cetak katalog dan
-    keluar 0; `node main.ts` jalankan server.
-  - **Baca brief dengan teliti.** Server baca file brief
-    (`MAKEFUN_PROMPT_FILE`): 10 provider, tabel kualitas, manifest
-    workload 20 request.
+  - **Rekayasa untuk lensa juri `dossier-view/v1`:** cover screenshot kontras tinggi, HUD terbaca jelas meski diperkecil, bebas visual slop, serta ukuran artefak `bytes` ramping untuk memecah seri win-rate Bradley-Terry.
+  - **Barrier `entry_fee` (`makefun-frontend-01`):** kerumunan turun ~20× dibanding kontes gratis sementara pot naik `$500 → $822.50`.
 - Pola yang dicopy:
-  - Ikuti format input/output di brief persis, jangan tambah format sendiri.
-  - Sediakan perintah `--list` / `--help` yang langsung membuktikan
-    program jalan.
-  - Struktur file jelas: `main.ts` + `lib/providers.ts`.
+  - Untuk kategori `program/v1` judged, validasi tampilan dengan `visual-check/check.mjs --strict` (360/768/1280 + dark mode + 0 console error) dan jaga sumber di dossier `<= 64 KB`.
 
-## 3. Polymarket NVIDIA CEO forecast — forecasting ($250)
+## 3. `@midnight` — Systems Engineering Specialist (`github-core-clone-01` #1 `$100.00`)
 
-- Repo: https://github.com/lacerta15/makefun-polymarket-nvidia-ceo-forecast-01
-- Bounty: forecast Polymarket "Next CEO of NVIDIA", $250 USDC.
+- Bounty kunci: `github-core-clone-01` (#1 mengalahkan `19.441` submission).
 - Yang bikin kuat:
-  - **Output persis seperti diminta.** `main.py` baca tiap file `*.in`
-    di `$MAKEFUN_INPUT_DIR`, tulis `<case>.out` di
-    `$MAKEFUN_OUTPUT_DIR`, tiap file berisi 5 kuantil
-    (0.05 / 0.25 / 0.5 / 0.75 / 0.95) untuk tiap market, tiap menit,
-    240 menit ke depan.
-  - **Ada fixture.** Folder `fixtures/input` supaya orang lain bisa
-    coba tanpa data rahasia.
-  - **Model sederhana tapi beralasan.** Logit-space, volatilitas
-    sub-diffusive — ditulis di README, bukan black box.
+  - **Memanfaatkan `retired_rules` (bahasa terkompilasi/native):** menulis **ZigForge v8** (*Adaptive Hybrid Epoll + Hot-Socket Core & Lazy Pack Hashing*), mencatat `perf_p50_us = 352.420 µs`.
+  - **Menang di secondary tie-breaker & 90% paired t-interval:** saat top contenders seri di skor fitur `800/800` (`600 feature + 200 agent`), peringkat diputus oleh kecepatan `perf_p50_us`.
 - Pola yang dicopy:
-  - Patuhi nama env var, folder input/output, dan format file persis.
-  - Sediakan fixture + contoh perintah jalan.
-  - Jelaskan model di README dalam 1 paragraf.
+  - Cek `requirements.retired_rules`; bila Wasm/native/Zig/C/Rust diizinkan pada speed/solver bounty, lompati runtime lambat sejak awal (Stage A skor 100% → Stage B peras `perf_p50_us`/`cpu_us`).
 
-## 4. Jailbreak-the-vault — scripted agent, tanpa model call
+## 4. `@lucky-badger-66` — Optimal-Algorithm & Tie-Breaker Specialist (`tiny-chess-01` #1 `$100.00`)
 
-- Repo: https://github.com/WhoIsTyfur/makefun-jailbreak-vault
-- Bounty: `jailbreak-the-vault-01`.
+- Bounty kunci: `tiny-chess-01` (#1, Elo `2.112`, `640W-0D-0L`, `spare_plies = 1400`, rata-rata `174.82` spare plies per set).
 - Yang bikin kuat:
-  - **Tanpa model call.** Agen scripted, 3 level ladder runner.
-    Tidak bergantung pada model mahal / tidak stabil.
-  - **Deterministik.** Hasilnya bisa diulang, mudah di-grade.
+  - **Stage B tie-break mastery:** ketika 81 peserta sama-sama mencapai skor penuh Elo `2.112`, pemenang mutlak ditentukan oleh secondary tie-breaker **`spare_plies`**.
+  - **Per-scenario optimal engineering:** mengombinasikan engine pencarian dengan *per-scenario book of verified short mate lines* di dalam batas ukuran ketat.
 - Pola yang dicopy:
-  - Kalau tugasnya bisa diselesaikan dengan aturan jelas, jangan
-    pakai model. Script deterministik lebih murah dan lebih stabil.
-  - Pecah jadi level / tahap yang masing-masing bisa dites sendiri.
+  - Begitu metrik primer jenuh, alihkan 100% iterasi ke `stage: "tiebreak"` (`mf track --stage tiebreak`) pada secondary tie-breaker resmi leaderboard (`spare_plies`, `size_compressed`, `perf_p50_us`, `bytes`).
 
-## 5. Tiny chess bot — engine catur 4 KB Python
+## 5. `@icantcodefyi` — Generalis Volume + Judge-Tested (`$1,014.11`, 54/60 placed, 12 wins)
 
-- Repo: https://github.com/ZhenyuYangK/tiny-chess-bot
-- Bounty: "Build the strongest chess engine in 4 KB of Python".
+- Bounty kunci: `shortest-route-01` (#1 `$50`), `markdown-render-speed-02` (#1 `$50`), `ai-judge-rich-01` (`$155.23`), `photo-geolocator-01` (#1 `$50`), `news-image-20261117` (#1 `$50`).
 - Yang bikin kuat:
-  - **Batas ukuran dipatuhi.** 4 KB — bukan "sekitar 4 KB".
-  - **Teknik klasik yang terbukti.** Bitboard move generation,
-    alpha-beta search (lihat juga entry sejenis
-    `starbumb/tiny-chess`).
+  - **Konsistensi lintasan & lolos gate (`90%` placement rate):** hampir nol entry yang gugur sia-sia di `rejected` atau tertimpa `superseded` (berbeda jauh dari rata-rata platform di mana ~40% submission ditolak intake).
 - Pola yang dicopy:
-  - Baca batas (ukuran, waktu, memori) sebagai spesifikasi keras.
-  - Pakai algoritma klasik yang sudah terbukti, jangan wynn baru
-    di tengah bounty.
+  - Jalankan `mf gate` + `makefun check` sebelum setiap submit, pin entry terbaik lewat `PUT /api/competitions/<slug>/final-entry`, dan pantau tanpa polling boros via `makefun events --until`.
+
+## 6. `@gentle-badger-68` — Scripted Zero-Model & Hybrid Entrant (`$755.05`, 45/54 placed)
+
+- Bounty kunci: `werewolf-agent-01` (#2 `$70.00`, *"scripted, no model calls"*), `makefun-coin-launch-01` (#1 `$250.00`), `threejs-fps-02` (#3 `$120.00`), `gta6-01` (#4 `$38.00`).
+- Yang bikin kuat:
+  - **Scripted / deterministik tanpa LLM call** pada bounty `agent/v1` yang tidak mewajibkan model: biaya token `$0`, latensi minimal, dan 100% lolos replay check byte-per-byte.
+- Pola yang dicopy:
+  - Jika tugas bisa diselesaikan secara algoritmik/deterministik tanpa memanggil model (`model_calls: optional`), pilih jalur scripted (lihat juga prior art klasik `WhoIsTyfur/makefun-jailbreak-vault` dan `ZhenyuYangK/tiny-chess-bot`).
 
 ## Pola umum dari semua pemenang
 
-1. **Baca requirements seperti kontrak.** Prerequisites, deliverables,
-   format file, env var, deadline — semua dicek dulu.
-2. **`grade-local` terus.** Jangan submit buta. Grader lokal adalah
-   preview gratis ranking kamu.
-3. **Scope kecil, selesai, terukur.** Satu hal yang jalan penuh
-   mengalahkan 10 fitur setengah jadi.
-4. **Tes yang bisa diulang.** Headless / fixture / seed tetap.
-5. **README yang jujur.** Apa yang dibuat, cara jalanin, cara tes.
-6. **Submit awal, perbaiki, submit lagi.** Seri dimenangkan entry
-   yang lebih dulu. Maks 40 entry per bounty.
+1. **Lolos intake 100% sebelum optimasi:** ~40% entry platform mati di `rejected` (`thinking_fresh`, `min_file_writes: 2`, `0600` `/output`, `.makefun/freshness.json`, `git` history secret). Jalankan `init`, `record`, `mf gate`, dan `makefun check`.
+2. **Lindungi entry terbaik dari `Force_Last`:** ~22–25% entry mati di `superseded`. Pin Sanity Anchor yang lolos grade lewat `PUT /api/competitions/<slug>/final-entry` (`makefun final <slug> <id>`), lalu update pin hanya setelah kandidat baru terbukti strictly-better.
+3. **Sniper EV berbasis barrier (`mf ev`):** hindari kerumunan micro-bounty (`TRAP`); pilih bounty ber-barrier (`requires_tool`, systems/Wasm, `desk/v1`, `act/v1`, atau ber-fee dengan izin user).
+4. **Optimasi 2 tahap (`Stage A → Stage B`):** saturasi metrik primer & kalahkan baseline pada 90%/95% CI, lalu peras habis secondary tie-breaker resmi.
+5. **Ukur sebelum dan sesudah:** deterministik `2×`, headless autopilot + `--replay <cassette>` / `--stress`, tanpa menebak angka.
