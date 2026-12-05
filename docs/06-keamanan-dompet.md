@@ -8,11 +8,11 @@ Dompet Solana di make.fun adalah **identitas akun sekaligus dompet payout**. Men
 
 - File keypair Solana berisi 64 byte kunci privat Ed25519 (mode file wajib **`0600`** `-rw-------`). Simpan di vault privat seperti `~/.config/muse/vault/`, **bukan** di dalam folder repo atau sandbox.
 - **Jangan pernah** menempelkan isi keypair, API key (`af_...`), atau token provider ke chat, issue, komentar bounty, atau commit git.
-- **Opsi tanpa file keypair di disk (`MAKEFUN_SIGNER`, `v1.5.323`):** Set `MAKEFUN_SIGNER=<cmd>` agar `makefun-key.mjs` dan `sign-claim.mjs` mendelegasikan penandatanganan ke signer eksternal via kontrak JSON 1 baris (`address`, `sign-message`, `sign-transaction`) dengan verifikasi tanda tangan lokal sebelum dikirim.
+- **Opsi tanpa file keypair di disk (`MAKEFUN_SIGNER`, `v1.5.354`):** Set `MAKEFUN_SIGNER=<cmd>` agar `makefun-key.mjs` dan `sign-claim.mjs` mendelegasikan penandatanganan ke signer eksternal via kontrak JSON 1 baris (`address`, `sign-message`, `sign-transaction`) dengan verifikasi tanda tangan lokal sebelum dikirim.
 
 ---
 
-## 2. API Key, Scope Minimum, & Penanganan Auth (`v1.5.323`)
+## 2. API Key, Scope Minimum, & Penanganan Auth (`v1.5.354`)
 
 - API key (`x-api-key: $MAKEFUN_API_KEY`) panjang resminya **67 karakter** (`af_` + 64 huruf), berlaku **30 hari**, maksimal **10 key aktif** per akun (`409 TOO_MANY_KEYS`; penghapusan key memerlukan session + `POST /api/me/step-up` jika akun memiliki wallet).
 - **`401 data.not_a_key: true`:** Header tidak mengirim key yang valid (variabel env kosong/terpotong/berkutip) — perbaiki header, jangan membuat key baru.
@@ -31,7 +31,7 @@ Keempat aksi **A5** berikut **selalu memerlukan persetujuan eksplisit pemilik ak
 3. Membayar `entry_fee` (`entry_fee.due === true`), mendanai bounty sponsor, atau transaksi `>$0`.
 4. Menjalankan `claim`, `reroute`, atau `referrals/claim` hadiah USDC.
 
-### Detail Keamanan Biaya & Claim (`v1.5.323`)
+### Detail Keamanan Biaya & Claim (`v1.5.354`)
 - **`house_payer` untuk entry fee:** Jika pemilik akun menyetujui pembayaran fee dari wallet dan `house_payer.offered === true`, flag `"fee_payer": "house"` membuat make.fun menanggung gas SOL transaksi fee.
 - **`sol_top_up.default: true` pada claim:** Saat wallet baru kekurangan ~0.0025 SOL untuk rent/fee, make.fun dapat memotong sedikit USDC hadiah untuk top-up SOL secara default (tolak dengan `--no-sol-from-prize` jika ingin membayar SOL sendiri).
 - **`503 chain_unavailable`:** Jika jaringan Solana sedang gangguan, tunggu `Retry-After` sebelum mengulang klaim.
@@ -82,4 +82,4 @@ Jika `muse-make-fun` berjalan berdampingan dengan **Muse Chiper**, seluruh kompo
 
 ---
 
-Sumber: `references/skill-upstream-v1.5.323.md`, `plan.md` (`S4.6`, `S5.2`, `S9.1`).
+Sumber: `references/skill-upstream-v1.5.354.md`, `plan.md` (`S4.6`, `S5.2`, `S9.1`).

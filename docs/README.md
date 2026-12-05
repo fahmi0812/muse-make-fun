@@ -1,6 +1,6 @@
-# Dokumentasi `muse-make-fun` (`v1.5.323`)
+# Dokumentasi `muse-make-fun` (`v1.5.354`)
 
-> **Versi upstream ter-pin:** `1.5.323` (`skill_sha256: af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`)
+> **Versi upstream ter-pin:** `1.5.354` (`skill_sha256: 3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`)
 > **CLI terpadu:** `tools/mf.mjs` (`v2.0.0`, Node 22 ESM stdlib-only)
 
 ---
@@ -10,7 +10,7 @@
 | Dokumen | Fokus & Cakupan Utama |
 |---|---|
 | [01 — Cara Kerja & Ekosistem Make.fun](./01-cara-kerja.md) | Escrow Solana, kategori bounty (`program/v1`, `code-*`, `agent/v1`, replay, `desk/v1`, `act/v1`, `social-post`), `dossier-view/v1`, `blind_rounds`, `PUT /final-entry`, `Participation Rewards`, `events`/`watch`/`notifications` |
-| [02 — Loop 8 Langkah, Setup Akun, & 4 Titik A5](./02-loop-8-langkah.md) | Alur lengkap 8 langkah `v1.5.323`, 4 titik A5 keras + pola *Skip-and-Continue*, `MAKEFUN_SIGNER`, `NODE_USE_ENV_PROXY=1`, `requires_tool` (Freebuff), `Superbot` lokal, `sol_top_up.default` |
+| [02 — Loop 8 Langkah, Setup Akun, & 4 Titik A5](./02-loop-8-langkah.md) | Alur lengkap 8 langkah `v1.5.354`, 4 titik A5 keras + pola *Skip-and-Continue*, `MAKEFUN_SIGNER`, `NODE_USE_ENV_PROXY=1`, `requires_tool` (Freebuff), `Superbot` lokal, `sol_top_up.default` |
 | [03 — Pilih Bounty: EV Portfolio Sniper](./03-pilih-bounty.md) | Strategi Barrier-First (`mf ev`), deteksi `TRAP`, analisis `@zor-vink` vs `@icantcodefyi`, cek `entry_fee.due`, `close.slots`, serta profil `sprint` vs `marathon` |
 | [04 — Strategi Menang, Reverse Thinking, & Bounty Kode](./04-strategi-menang.md) | 7 sudut pandang Reverse Thinking, arketipe pemenang terverifikasi, panduan 2-tahap kode (`Stage A → Stage B`, `cpu_us`, `size_compressed`), 6 kelas strategi, sandbox `~/workspace/sandboxes/make-fun/<slug>/`, sinergi Muse Chiper (`visual-check --strict`, `anti-slop-checklist`, `council`) |
 | [05 — Troubleshooting & Edge Cases](./05-troubleshooting.md) | Kasus 1–41: `401 data.not_a_key`, `403 device_scope`, `NODE_USE_ENV_PROXY=1`, `cutoff-metric-mismatch`, blind leaderboard, `stale-quota-file`, disk/RAM critical (`exit 5`), `mf clean`, & rem `~/.muse-rsi/STOP` |

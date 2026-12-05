@@ -86,4 +86,4 @@ Setelah `mf ev` memilih kandidat teratas, verifikasi 6 kontrak ini:
 
 ---
 
-Sumber: `.tmp/research-makefun.md`, `references/skill-upstream-v1.5.323.md`, `plan.md` (`S3` & `S5.2`).
+Sumber: `.tmp/research-makefun.md`, `references/skill-upstream-v1.5.354.md`, `plan.md` (`S3` & `S5.2`).

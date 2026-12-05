@@ -1,11 +1,11 @@
-# INSTALL-PROMPT.md — Prompt install / update muse-make-fun (`v1.5.323`)
+# INSTALL-PROMPT.md — Prompt install / update muse-make-fun (`v1.5.354`)
 
 Satu prompt untuk dua keadaan: **belum install → install total**, **sudah install → update total**.
 Copy seluruh isi blok di bawah ini ke agen kamu (**Muse** atau CLI AI agent lain: `claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, `generic`).
 Jangan buat akun, keypair, wallet, entry, atau pembayaran — prompt ini **HANYA install/update**.
 
 ```text
-Pasang atau update muse-make-fun (pin upstream v1.5.323) di agen ini sampai jadi full setup make.fun (repo fahmi0812/muse-make-fun). Satu prompt, dua keadaan — deteksi dulu, ikuti cabang yang cocok.
+Pasang atau update muse-make-fun (pin upstream v1.5.354) di agen ini sampai jadi full setup make.fun (repo fahmi0812/muse-make-fun). Satu prompt, dua keadaan — deteksi dulu, ikuti cabang yang cocok.
 
 DETEKSI: sudah terpasang kalau folder skill ada SKILL.md-nya (Muse: ~/workspace/custom-skills/make-fun/SKILL.md) atau folder clone repo ada setup/setup.sh-nya. Kalau tidak ada → A. Kalau ada → B.
 
@@ -21,7 +21,7 @@ B — SUDAH INSTALL (update total):
 1. cd ke folder clone repo (kalau tidak ketemu, ke A langkah 3)
 2. git pull origin main (pakai bentuk eksplisit ini, jangan git pull polos — gagal di detached HEAD)
 3. AGENT=muse bash setup/setup.sh (setup.sh idempotent dan menjalankan soft-detect Muse Chiper read-only di bagian 6)
-4. bash tools/fetch-skill.sh --strict — cek version dan skill_sha256 terhadap VERSION (1.5.323) dan references/skill-upstream-v1.5.323.md (af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7). Jika exit 3 (drift version atau sha256), laporkan ke user dan jangan edit file pin secara sepihak.
+4. bash tools/fetch-skill.sh --strict — cek version dan skill_sha256 terhadap VERSION (1.5.354) dan references/skill-upstream-v1.5.354.md (3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44). Jika exit 3 (drift version atau sha256), laporkan ke user dan jangan edit file pin secara sepihak.
 5. Verifikasi (lihat bawah).
 
 VERIFIKASI (wajib, jangan klaim selesai tanpa bukti ini):
@@ -54,7 +54,7 @@ BATASAN: prompt ini HANYA install/update. Setelah verifikasi hijau, BERHENTI —
 
 ## Catatan
 
-- Versi skill resmi yang di-pin repo ini ada di file `VERSION` (**`1.5.323`**, `skill_sha256: af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`).
+- Versi skill resmi yang di-pin repo ini ada di file `VERSION` (**`1.5.354`**, `skill_sha256: 3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`).
 - Untuk aturan operasional lengkap (`PUT /final-entry` pin, `events`, `Exhaustion Loop v3`, dan koeksistensi Muse Chiper), lihat [`README.md`](README.md) dan [`../SKILL.md`](../SKILL.md).
 - Prompt master **install-dan-menang** (install + EV sniping + ikut bounty sampai menang) ada di file terpisah:
   [`examples/prompt-install-dan-menang-v4.md`](../examples/prompt-install-dan-menang-v4.md). Jangan campur keduanya.

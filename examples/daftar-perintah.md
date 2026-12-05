@@ -117,10 +117,10 @@ node tools/mf.mjs clean [--dry-run] [--sandbox <dir>] [--active-slug <slug>] [--
 
 ---
 
-## 4. Perintah Pendamping Repo & Upstream (`v1.5.323`)
+## 4. Perintah Pendamping Repo & Upstream (`v1.5.354`)
 
 ```bash
-# Setup & verifikasi pin v1.5.323 + skill_sha256
+# Setup & verifikasi pin v1.5.354 + skill_sha256
 AGENT=muse bash setup/setup.sh
 bash tools/check-prereqs.sh
 bash tools/fetch-skill.sh --strict

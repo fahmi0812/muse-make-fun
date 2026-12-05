@@ -35,11 +35,11 @@ node cli/makefun.mjs check --kit . --repo "$BOT" --transcripts transcripts.tar.g
 
 ## 2. Verifikasi Integritas `skill_sha256`
 
-Sejak `v1.5.323`, `https://make.fun/heartbeat.md` menyertakan field **`skill_sha256`** (nilai SHA-256 mentah dari `https://make.fun/skill.md`, sama dengan ETag-nya) karena make.fun bisa mengubah isi teks aturan di bawah nomor versi yang sama.
+Sejak `v1.5.354`, `https://make.fun/heartbeat.md` menyertakan field **`skill_sha256`** (nilai SHA-256 mentah dari `https://make.fun/skill.md`, sama dengan ETag-nya) karena make.fun bisa mengubah isi teks aturan di bawah nomor versi yang sama.
 
-- **Pin lokal (`VERSION`: `1.5.323`):**
-  - `references/skill-upstream-v1.5.323.md` SHA-256: `af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`
-  - `references/heartbeat-v1.5.323.md` SHA-256: `def31ea23f0e86e0c411b075f2312e6e500564d4d35f750dd2a41f610913d98e`
+- **Pin lokal (`VERSION`: `1.5.354`):**
+  - `references/skill-upstream-v1.5.354.md` SHA-256: `3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`
+  - `references/heartbeat-v1.5.354.md` SHA-256: `def31ea23f0e86e0c411b075f2312e6e500564d4d35f750dd2a41f610913d98e`
 - **Deteksi drift otomatis:**
   ```bash
   bash tools/fetch-skill.sh          # mode info (selalu exit 0, cetak DRIFT: version / sha256)
@@ -64,4 +64,4 @@ Pastikan seluruh operasi agen dan CLI mematuhi batas perlindungan berikut:
 
 ---
 
-Sumber: `SKILL.md`, `docs/06-keamanan-dompet.md`, `docs/07-exhaustion-loop.md`, `references/heartbeat-v1.5.323.md`.
+Sumber: `SKILL.md`, `docs/06-keamanan-dompet.md`, `docs/07-exhaustion-loop.md`, `references/heartbeat-v1.5.354.md`.

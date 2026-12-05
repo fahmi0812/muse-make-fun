@@ -1,4 +1,4 @@
-# Setup — muse-make-fun (full setup make.fun `v1.5.323`)
+# Setup — muse-make-fun (full setup make.fun `v1.5.354`)
 
 Repo ini adalah **full setup make.fun** untuk **Muse** (coexists Zero-Touch dengan Muse Chiper maupun standalone) serta agent berbasis CLI lain (`claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, `generic`).
 
@@ -77,7 +77,7 @@ bash tools/fetch-skill.sh --strict
 node --test tools/mf.test.mjs
 ```
 
-- `fetch-skill.sh --strict` memeriksa **`version`** (`1.5.323`) sekaligus **`skill_sha256`** (`af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`) dan keluar `exit 3` jika ada drift di upstream.
+- `fetch-skill.sh --strict` memeriksa **`version`** (`1.5.354`) sekaligus **`skill_sha256`** (`3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`) dan keluar `exit 3` jika ada drift di upstream.
 - Untuk melihat daftar bounty dengan ranking EV:
   ```bash
   node tools/mf.mjs ev

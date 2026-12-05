@@ -1,4 +1,4 @@
-# Contoh prompt — copy-paste (v1.5.323 + Muse)
+# Contoh prompt — copy-paste (v1.5.354 + Muse)
 
 > Placeholder ditulis `<SEPERTI_INI>` — **ganti dulu sebelum paste**.
 > Jangan paste prompt berisi keypair, API key, atau secret apa pun.
@@ -12,7 +12,7 @@ Untuk **Muse** (coexists Zero-Touch dengan Muse Chiper di `~/workspace/custom-sk
 Install or update the make.fun skill from ~/workspace/muse-make-fun:
 1. Run AGENT=muse bash setup/setup.sh (verify "Muse Chiper detected" status and do NOT modify ~/SOUL.md, ~/HEARTBEAT.md, ~/MEMORY.md, ~/.muse-rsi/*, or ~/workspace/tools/*).
 2. Run bash tools/check-prereqs.sh and bash tools/fetch-skill.sh --strict.
-3. Confirm ~/workspace/custom-skills/make-fun/SKILL.md exists and report VERSION (1.5.323) + skill_sha256.
+3. Confirm ~/workspace/custom-skills/make-fun/SKILL.md exists and report VERSION (1.5.354) + skill_sha256.
 Do not create a wallet/keypair and do not pay anything ($0 cap).
 ```
 
@@ -88,6 +88,6 @@ My make.fun entry for <SLUG_BOUNTY> was rejected or outranked.
 
 ```text
 Run bash tools/fetch-skill.sh --strict in ~/workspace/custom-skills/make-fun (or repo root).
-Compare both the version and skill_sha256 against VERSION (1.5.323) and references/heartbeat-v1.5.323.md.
+Compare both the version and skill_sha256 against VERSION (1.5.354) and references/heartbeat-v1.5.354.md.
 If exit code is 3 (version OR sha256 drift), show me the exact diff summary and wait for my go-ahead before updating the pinned copy.
 ```

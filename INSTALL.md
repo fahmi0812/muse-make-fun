@@ -1,4 +1,4 @@
-# INSTALL.md — Full Setup make.fun (`v1.5.323`)
+# INSTALL.md — Full Setup make.fun (`v1.5.354`)
 
 Panduan langkah demi langkah memasang `muse-make-fun` untuk **Muse** (baik dengan **Muse Chiper** maupun standalone) serta CLI AI agent lain (`claude-code`, `codex`, `cursor`, `copilot`, `gemini`, `opencode`, `generic`).
 
@@ -51,7 +51,7 @@ Panduan langkah demi langkah memasang `muse-make-fun` untuk **Muse** (baik denga
 
 ---
 
-## 3. Verifikasi Pin `1.5.323` & `skill_sha256`
+## 3. Verifikasi Pin `1.5.354` & `skill_sha256`
 
 Setelah setup selesai, verifikasi bahwa pin lokal cocok dengan server live make.fun:
 
@@ -60,8 +60,8 @@ bash tools/check-prereqs.sh
 bash tools/fetch-skill.sh --strict
 ```
 
-- Pin lokal di `VERSION`: **`1.5.323`**
-- `skill_sha256` yang diharapkan: **`af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7`**
+- Pin lokal di `VERSION`: **`1.5.354`**
+- `skill_sha256` yang diharapkan: **`3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`**
 - Jika `fetch-skill.sh --strict` keluar `exit 3`, berarti versi atau teks `skill.md` upstream baru saja berubah — gunakan salinan terbaru di `.cache/skill-upstream-latest.md` dan laporkan drift.
 
 Verifikasi juga CLI & test suite lokal (100% offline):

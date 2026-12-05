@@ -119,4 +119,4 @@ Jika `activeClasses.length === 0` (warning `'no-active-strategy-classes'`) ATAU 
 
 ---
 
-Sumber: `plan.md` (`S4`, `S5`, `S6`), `tools/mf.mjs`, `references/skill-upstream-v1.5.323.md`.
+Sumber: `plan.md` (`S4`, `S5`, `S6`), `tools/mf.mjs`, `references/skill-upstream-v1.5.354.md`.

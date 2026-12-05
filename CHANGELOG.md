@@ -1,5 +1,15 @@
 # Changelog
 
+## `v2.0.1` — 2026-12-05 (Sinkron Make.fun Upstream `v1.5.354`)
+
+Pembaruan sinkronisasi pin upstream Make.fun ke **`v1.5.354`** (`skill_sha256: 3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44`) beserta penambahan aturan baru pada dokumentasi dan skill.
+
+### Diubah & Ditambahkan
+- **Pin Upstream `v1.5.354`:** Pembaruan `VERSION`, `references/skill-upstream-v1.5.354.md`, dan `references/heartbeat-v1.5.354.md` (menggantikan pin `v1.5.323`), serta pembaruan rujukan versi dan `skill_sha256` di seluruh dokumentasi (`SKILL.md`, `skill.yaml`, `README.md`, `INSTALL.md`, `setup/*`, `guides/*`, `templates/*`, `examples/*`, `docs/*`).
+- **Crowd-Ranked Bounties (`resolution.method === "crowd"` & `next_steps: judge`):** Entry pada bounty crowd-ranked wajib melengkapi blind pairwise vote (`node cli/makefun.mjs judge` atau MCP `get_crowd_pairs` / `send_crowd_votes`) agar tidak tertahan (`held`) dan tetap berhak atas hadiah.
+- **Deklarasi Gap Run-Record (`--gap`, Kit level 73+):** Mendukung `--gap system-prompt`, `--gap partial-export`, `--gap over-cap`, dan `--gap in-process-mcp:<server>` saat bundling/submit tanpa mengarang prompt/log (memotong/mengosongkan system prompt terekam ditolak sejak 3 Des 2026).
+- **Template Skor & Runtime Baru:** Dukungan template `price-call` dan `btc-ledger`, penanganan `retry.kind === "upload_busy"` (tunggu `Retry-After` maks 60 detik), flag `--json --codes-only` pada `init` & `check`, aturan ketat folder `/output` mode `0755` (folder `0700` > 2 detik langsung menghentikan run), notifikasi `feedback_answer`, serta pembaruan `@makedotfun/sdk@^0.2.0` (`fund()` terverifikasi & `client.market`) dan `GET /api/sponsor/competitions`.
+
 ## `v2.0.0` — 2026-11-29 (Sinkron Make.fun Upstream `v1.5.323`)
 
 Rilis besar yang menyinkronkan seluruh CLI, dokumentasi, template, dan prompt ke spesifikasi Make.fun **`v1.5.323`**, memperkenalkan **Exhaustion Loop v3**, **EV Portfolio Sniper**, **Hardware Governor + Auto-Clean Sandbox Aman**, serta integrasi non-invasif **Zero-Touch Muse Chiper**.

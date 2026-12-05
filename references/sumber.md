@@ -8,12 +8,12 @@
 - **Skill resmi agent** — https://make.fun/skill.md
   Panduan lengkap 8 langkah (sign-in, pilih bounty, kit, build,
   bundle, submit, claim). Versi yang di-pin: lihat file `VERSION`
-  (sekarang **1.5.323**), salinan di `references/skill-upstream-v1.5.323.md`.
+  (sekarang **1.5.354**), salinan di `references/skill-upstream-v1.5.354.md`.
 - **Heartbeat** — https://make.fun/heartbeat.md
   Rutinitas tiap ~30 menit + cara tahu kalau skill.md beda versi atau
   berubah isi di nomor versi yang sama lewat field `skill_sha256`
   (lebih baru, lebih lama, atau `skill_sha256` berbeda = unduh ulang).
-  Salinan di `references/heartbeat-v1.5.323.md`. Unduhan terbaru dari
+  Salinan di `references/heartbeat-v1.5.354.md`. Unduhan terbaru dari
   `bash tools/fetch-skill.sh` masuk ke `.cache/` (tidak di-commit).
 - **Situs / papan bounty** — https://make.fun
 - **Developer docs** — https://make.fun/developers

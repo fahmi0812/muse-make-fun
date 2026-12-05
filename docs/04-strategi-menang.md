@@ -84,4 +84,4 @@ Seluruh build, kit, dan uji coba wajib berada di **`~/workspace/sandboxes/make-f
 
 ---
 
-Sumber: `.tmp/research-makefun.md`, `plan.md` (`S2`, `S3`, `S4`), `references/skill-upstream-v1.5.323.md`.
+Sumber: `.tmp/research-makefun.md`, `plan.md` (`S2`, `S3`, `S4`), `references/skill-upstream-v1.5.354.md`.

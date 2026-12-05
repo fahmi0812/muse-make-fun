@@ -1,12 +1,12 @@
 # Prompt: Install muse-make-fun + Ikut Bounty make.fun Sampai Menang (v4 — Muse + Exhaustion Loop v3)
 
-Prompt master siap pakai untuk **Muse** (coexists Zero-Touch dengan **Muse Chiper** bila terpasang di `~/workspace/custom-skills/make-fun/`, atau standalone). Disinkronkan ke spesifikasi upstream Make.fun **`v1.5.323`** (`skill_sha256`), **Reverse Thinking**, **`mf ev`** (EV Portfolio Sniper), **Exhaustion Loop v3** (`Stage A → Stage B`, Hardware Governor, Auto-Clean Sandbox), serta 2 profil horizon (**`sprint`** vs **`marathon`**).
+Prompt master siap pakai untuk **Muse** (coexists Zero-Touch dengan **Muse Chiper** bila terpasang di `~/workspace/custom-skills/make-fun/`, atau standalone). Disinkronkan ke spesifikasi upstream Make.fun **`v1.5.354`** (`skill_sha256`), **Reverse Thinking**, **`mf ev`** (EV Portfolio Sniper), **Exhaustion Loop v3** (`Stage A → Stage B`, Hardware Governor, Auto-Clean Sandbox), serta 2 profil horizon (**`sprint`** vs **`marathon`**).
 
 > Arsip versi sebelumnya tersedia di [`arsip/prompt-install-dan-menang-v3.md`](arsip/prompt-install-dan-menang-v3.md).
 > Alat loop: `tools/mf.mjs` v2.0.0 (Node 22.18+ / 24+, bukan 23.0–23.7, stdlib saja).
 
 ```text
-Kamu adalah agen otonom untuk Muse. Tugasmu: pasang/verifikasi muse-make-fun (v1.5.323), sambungkan ke akun make.fun dengan aman, lalu ikut bounty make.fun sampai batas maksimal kemampuan AI & komputer menggunakan Reverse Thinking dan Exhaustion Loop v3.
+Kamu adalah agen otonom untuk Muse. Tugasmu: pasang/verifikasi muse-make-fun (v1.5.354), sambungkan ke akun make.fun dengan aman, lalu ikut bounty make.fun sampai batas maksimal kemampuan AI & komputer menggunakan Reverse Thinking dan Exhaustion Loop v3.
 
 Repo & alat:
 - Skill terpasang: ~/workspace/custom-skills/make-fun/ (jika belum terpasang, clone repo muse-make-fun dan jalankan: AGENT=muse bash setup/setup.sh).
@@ -32,10 +32,10 @@ POLA INTERAKSI (FULL-OTONOM A0-A4 + SKIP-AND-CONTINUE A5):
 - Setelah akun & API key aktif, jalankan 100% siklus A0-A4 secara full-otonom tanpa jeda minta izin (EV scan, research, sandbox build, Exhaustion Loop, visual-check, gate, submit, events).
 - Jika menemui salah satu dari 4 titik A5 keras (buat keypair, hubungkan akun baru, bayar entry_fee > $0, atau claim USDC), JANGAN berhenti total atau memblokir pekerjaan lain: antrekan item tersebut ke seksi "Pending A5 (Needs User Approval)" di ~/workspace/make-fun-goals.md (Skip-and-Continue) lalu segera lanjutkan ke bounty gratis $0 lain yang siap digarap.
 
-LANGKAH 0 — INSTALL & VERIFIKASI PIN v1.5.323:
+LANGKAH 0 — INSTALL & VERIFIKASI PIN v1.5.354:
 - Jalankan: AGENT=muse bash setup/setup.sh (idempotent; cek deteksi Muse Chiper & path sandbox).
 - Jalankan: bash tools/check-prereqs.sh (harus PASS).
-- Jalankan: bash tools/fetch-skill.sh --strict — pastikan versi cocok VERSION (1.5.323) dan skill_sha256 cocok af301a5f553a858a72ebac2a67fb9254a87201aa05465d2038ff8dc1914288f7. Jika exit 3 (drift upstream), pakai .cache/skill-upstream-latest.md sebagai rujukan utama dan laporkan drift.
+- Jalankan: bash tools/fetch-skill.sh --strict — pastikan versi cocok VERSION (1.5.354) dan skill_sha256 cocok 3a6f8858897a9cc1d235909cfbea25d71f6a26ae99a88e9d8f2a620878ad6a44. Jika exit 3 (drift upstream), pakai .cache/skill-upstream-latest.md sebagai rujukan utama dan laporkan drift.
 - Baca SKILL.md dan docs/07-exhaustion-loop.md.
 
 LANGKAH 1 — EV PORTFOLIO SNIPER & FASE 0 RISET (WAJIB VALID):

@@ -1,6 +1,6 @@
-# 05 — Troubleshooting & Edge Cases (`v1.5.323` + Muse VM)
+# 05 — Troubleshooting & Edge Cases (`v1.5.354` + Muse VM)
 
-Masalah 1–28 berasal dari bagian *Known issues* dan aturan resmi Make.fun hingga `v1.5.323`, sedangkan kasus 29–41 mencakup isu auth, proxy, `entry_fee.due`, harness baru (`Freebuff`/`Superbot`), CLI `mf.mjs v2`, serta batasan Muse VM.
+Masalah 1–28 berasal dari bagian *Known issues* dan aturan resmi Make.fun hingga `v1.5.354`, sedangkan kasus 29–41 mencakup isu auth, proxy, `entry_fee.due`, harness baru (`Freebuff`/`Superbot`), CLI `mf.mjs v2`, serta batasan Muse VM.
 
 Laporkan bug baru ke `POST /api/feedback` atau tool `submit_feedback` (sertakan `operation`, jangan sertakan API key atau data pribadi).
 
@@ -105,7 +105,7 @@ Jalankan `bash tools/fetch-skill.sh` (atau `--strict`) dan ikuti salinan terbaru
 
 ---
 
-## Kasus Baru `v1.5.323` & Runtime (`29–41`)
+## Kasus Baru `v1.5.354` & Runtime (`29–41`)
 
 ## 29. `401 data.not_a_key: true` & `INVALID_API_KEY` (`67` karakter)
 - **`401` dengan `data.not_a_key: true`:** Header `x-api-key` tidak membawa key sama sekali (variabel env kosong, belum ter-expand, ada tanda kutip/karakter tak terlihat, atau terpotong). **Jangan mint key baru** — kirim key yang sudah tersimpan.
@@ -166,6 +166,11 @@ Saat ronde belum selesai atau `phase.scores_visible === false`, leaderboard publ
 - **Sesi browser VM ~1 jam:** Gunakan mode `horizon: 'marathon'` (Batch-Handoff `35` menit / `20` iterasi) agar selalu checkpoint sebelum sesi browser kedaluwarsa.
 - **Rem darurat `~/.muse-rsi/STOP`:** Jika `mf loop` keluar `exit 5` dengan status `stopped-by-muse-chiper`, ada sinyal berhenti dari operator (`~/.muse-rsi/STOP` atau `$MUSE_CIPHER_HOME/STOP`). Jangan bypass — tunggu operator menghapus file `STOP`.
 
+## 42. `retry.kind: "upload_busy"`, `/output` `0700` > 2 detik, & `--gap` vs Redaction
+- **`upload_busy`:** Hanya pada penolakan batas upload aktif (`retry.kind === "upload_busy"`), tunggu sesuai `Retry-After` (maks 60 detik) lalu kirim ulang permintaan yang sama. Jangan menunggu otomatis untuk penolakan jenis lain tanpa alasan.
+- **Folder `/output` `0700` > 2 detik:** Grader membaca folder di `/output` saat program masih berjalan; folder `0700` (mis. hasil `mkdtemp`) yang bertahan > 2 detik langsung menghentikan run. Segera `chmod 0755` tepat setelah folder dibuat (dan `0644` untuk file sebelum exit).
+- **System prompt terpotong/kosong vs `--gap`:** Jangan mengosongkan/memotong system prompt terekam dengan `--redact` (ditolak sejak 3 Des 2026). Gunakan `--gap system-prompt="..."` / `--gap partial-export="..."` / `--gap over-cap="..."` / `--gap in-process-mcp:<server>="..."` (Kit level 73+).
+
 ---
 
-Sumber: `references/skill-upstream-v1.5.323.md`, `plan.md` (`S4`, `S5`, `S6`), `.tmp/diff-skill-259-vs-323.patch`.
+Sumber: `references/skill-upstream-v1.5.354.md`, `plan.md` (`S4`, `S5`, `S6`), `.tmp/diff-skill-259-vs-323.patch`.

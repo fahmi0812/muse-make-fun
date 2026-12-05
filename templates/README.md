@@ -1,4 +1,4 @@
-# Templates `muse-make-fun` (`v1.5.323` + `mf.mjs` v2.0.0)
+# Templates `muse-make-fun` (`v1.5.354` + `mf.mjs` v2.0.0)
 
 Folder ini berisi 3 template operasional untuk menjalankan **Exhaustion Loop v3** bersama `tools/mf.mjs` v2.0.0 dan koeksistensi **Muse Chiper**.
 
